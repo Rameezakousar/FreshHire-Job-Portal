@@ -1,0 +1,143 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<h2 class="fw-bold">
+    Welcome, {{ student.full_name }} 👋
+</h2>
+
+<p class="text-muted mb-4">
+    Here's what's happening with your account today.
+</p>
+
+<div class="row">
+
+    <!-- Total Applications -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow border-0 rounded-4 p-4">
+
+            <h5 class="text-secondary">📌 Total Applications</h5>
+
+            <h1 class="fw-bold text-primary">
+                {{ total_applications }}
+            </h1>
+
+            <small class="text-success">
+                Keep applying to increase your opportunities 🚀
+            </small>
+
+        </div>
+    </div>
+
+    <!-- Resume Status -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-lg border-0 rounded-4 p-4 h-100 dashboard-card">
+        
+            <h5 class="text-secondary">📄 Resume Status</h5>
+
+            {% if student.resume %}
+
+                <h2>✅</h2>
+
+                <p class="text-success fw-bold">
+                    Resume Uploaded
+                </p>
+
+            {% else %}
+
+                <h2>❌</h2>
+
+                <p class="text-danger fw-bold">
+                    Resume Not Uploaded
+                </p>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- Profile Completion -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-lg border-0 rounded-4 p-4 h-100 dashboard-card">
+
+            <h5 class="text-secondary">👤 Profile Completion</h5>
+
+            <h1 class="fw-bold text-success">
+                100%
+            </h1>
+
+            <div class="progress mt-3">
+                <div class="progress-bar bg-success" style="width:100%"></div>
+            </div>
+
+            <small class="text-muted">
+                Your profile is ready to apply for jobs.
+            </small>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Latest Jobs -->
+<div class="card shadow-lg border-0 rounded-4 p-4 h-100 dashboard-card"></div>
+    <div class="card-body">
+
+        <h4 class="mb-4">🔥 Latest Jobs</h4>
+
+        <table class="table table-hover">
+
+            <thead>
+
+                <tr>
+                    <th>Company</th>
+                    <th>Role</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% if latest_jobs %}
+
+                {% for job in latest_jobs %}
+
+                <tr>
+
+                    <td>{{ job.company }}</td>
+                    <td>{{ job.title }}</td>
+                    <td>{{ job.location }}</td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Open
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center text-muted py-4">
+                        🚀 No jobs available yet. Check back later!
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

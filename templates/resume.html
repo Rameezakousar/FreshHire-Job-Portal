@@ -1,0 +1,33 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card shadow border-0 rounded-4 p-5">
+
+        <h2 class="mb-4">📄 Upload Resume</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label class="form-label">Select Resume (PDF)</label>
+
+                <input type="file"
+                       class="form-control"
+                       name="resume"
+                       accept=".pdf"
+                       required>
+            </div>
+
+            <button class="btn btn-primary">
+                Upload Resume
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

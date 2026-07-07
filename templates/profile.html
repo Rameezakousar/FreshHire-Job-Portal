@@ -1,0 +1,74 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-4">
+    👤 My Profile
+</h2>
+
+<div class="card shadow border-0 rounded-4">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input
+                    type="text"
+                    name="full_name"
+                    class="form-control"
+                    value="{{ student.full_name }}"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    value="{{ student.email }}"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input
+                    type="text"
+                    name="phone"
+                    class="form-control"
+                    value="{{ student.phone or '' }}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">College</label>
+                <input
+                    type="text"
+                    name="college"
+                    class="form-control"
+                    value="{{ student.college or '' }}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Skills</label>
+                <textarea
+                    name="skills"
+                    rows="4"
+                    class="form-control">{{ student.skills or '' }}</textarea>
+            </div>
+
+            <button class="btn btn-primary">
+                💾 Save Profile
+            </button>
+            <a href="/profile/edit" class="btn btn-primary">
+    ✏ Edit Profile
+</a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

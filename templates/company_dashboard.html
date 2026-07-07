@@ -1,0 +1,261 @@
+{% extends "company_dashboard_base.html" %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-2">
+    🏢 Welcome, {{ company.company_name }} 👋
+</h2>
+
+<p class="text-muted mb-4">
+    Manage your job postings and student applications from one place.
+</p>
+
+<!-- Statistics Cards -->
+
+<div class="row mb-5">
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <h1>💼</h1>
+
+            <h2 class="fw-bold text-primary">
+                {{ total_jobs }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                Total Jobs Posted
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <h1>📄</h1>
+
+            <h2 class="fw-bold text-success">
+                {{ total_applications }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                Total Applications
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <h1>✅</h1>
+
+            <h2 class="fw-bold text-info">
+                {{ accepted }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                Accepted
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <h1>⏳</h1>
+
+            <h2 class="fw-bold text-warning">
+                {{ pending }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                Pending
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Action Cards -->
+
+<div class="row">
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <h1>➕</h1>
+
+            <h4 class="mt-2">
+                Post New Job
+            </h4>
+
+            <p class="text-muted">
+                Create a new job opening for students.
+            </p>
+
+            <a href="/company/post-job" class="btn btn-primary w-100">
+                Post Job
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <h1>📋</h1>
+
+            <h4 class="mt-2">
+                My Posted Jobs
+            </h4>
+
+            <p class="text-muted">
+                View, edit and delete your job postings.
+            </p>
+
+            <a href="/company/jobs" class="btn btn-success w-100">
+                View Jobs
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <h1>👨‍🎓</h1>
+
+            <h4 class="mt-2">
+                Student Applications
+            </h4>
+
+            <p class="text-muted">
+                Review all applications submitted by students.
+            </p>
+
+            <a href="/company/applications" class="btn btn-warning w-100">
+                View Applications
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Recent Applications -->
+
+<div class="card shadow border-0 rounded-4 mt-5">
+
+    <div class="card-header bg-primary text-white">
+
+        <h5 class="mb-0">
+            📋 Recent Applications
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        {% if applications %}
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Student</th>
+
+                    <th>Job</th>
+
+                    <th>Company</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for application in applications[:5] %}
+
+                <tr>
+
+                    <td>{{ application.student_name }}</td>
+
+                    <td>{{ application.job_title }}</td>
+
+                    <td>{{ application.company }}</td>
+
+                    <td>
+
+                        {% if application.status == "Applied" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Applied
+                            </span>
+
+                        {% elif application.status == "Accepted" %}
+
+                            <span class="badge bg-success">
+                                Accepted
+                            </span>
+
+                        {% elif application.status == "Rejected" %}
+
+                            <span class="badge bg-danger">
+                                Rejected
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ application.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="alert alert-info text-center mb-0">
+
+            No applications received yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

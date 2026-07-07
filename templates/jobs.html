@@ -1,0 +1,120 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<section class="py-5" style="background:#F8FAFC; min-height:90vh;">
+
+<div class="container">
+
+    <h1 class="fw-bold text-center mb-2">
+        🚀 Latest Job Openings
+    </h1>
+
+    <p class="text-center text-secondary mb-5">
+        Find your dream job from top companies.
+    </p>
+
+    <!-- Search -->
+    <form action="/jobs" method="GET" class="mb-5">
+
+        <div class="input-group input-group-lg shadow-sm">
+
+            <input
+                type="text"
+                class="form-control"
+                name="search"
+                placeholder="🔍 Search by Job Title, Company or Location..."
+                value="{{ request.args.get('search','') }}">
+
+            <button class="btn btn-primary px-4">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="row">
+
+        {% if jobs %}
+
+            {% for job in jobs %}
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="card border-0 shadow rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h4 class="fw-bold">
+                            {{ job.title }}
+                        </h4>
+
+                        <h5 class="text-primary">
+                            {{ job.company }}
+                        </h5>
+
+                        <hr>
+
+                        <p>
+                            📍 <strong>Location :</strong>
+                            {{ job.location }}
+                        </p>
+
+                        <p>
+                            💰 <strong>Salary :</strong>
+                            {{ job.salary }}
+                        </p>
+
+                        <p>
+                            📝 <strong>Description :</strong>
+                        </p>
+
+                        <p class="text-muted">
+                            {{ job.description }}
+                        </p>
+
+                    </div>
+
+                    <div class="card-footer bg-white border-0">
+
+                        <a href="/apply/{{ job.id }}"
+                           class="btn btn-primary w-100">
+
+                            Apply Now 🚀
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+        <div class="col-12">
+
+            <div class="alert alert-warning text-center p-5 rounded-4 shadow-sm">
+
+                <h3>😔 No Jobs Found</h3>
+
+                <p class="mb-0">
+                    Try searching with another keyword.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</section>
+
+{% endblock %}

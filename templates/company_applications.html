@@ -1,0 +1,115 @@
+{% extends "company_dashboard_base.html" %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-4">
+    👨‍🎓 Student Applications
+</h2>
+
+<div class="card shadow border-0 rounded-4">
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead class="table-primary">
+
+                <tr>
+                    <th>Student</th>
+                    <th>Job</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% if applications %}
+
+                {% for app in applications %}
+
+                <tr>
+
+                    <td>{{ app.student_name }}</td>
+
+                    <td>{{ app.job_title }}</td>
+
+                    <td>{{ app.company }}</td>
+
+                    <td>
+
+                        {% if app.status == "Accepted" %}
+
+                            <span class="badge bg-success">
+                                Accepted
+                            </span>
+
+                        {% elif app.status == "Rejected" %}
+
+                            <span class="badge bg-danger">
+                                Rejected
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                Applied
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if app.status == "Applied" %}
+
+                            <a href="/company/accept/{{ app.id }}"
+                               class="btn btn-success btn-sm">
+                                ✅ Accept
+                            </a>
+
+                            <a href="/company/reject/{{ app.id }}"
+                               class="btn btn-danger btn-sm">
+                                ❌ Reject
+                            </a>
+
+                        {% else %}
+
+                            <span class="text-muted">
+                                Decision Completed
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="5" class="text-center text-muted">
+
+                        No applications received yet.
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

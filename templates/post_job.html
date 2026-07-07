@@ -1,0 +1,53 @@
+{% extends "company_dashboard_base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-body p-5">
+
+            <h2 class="mb-4 fw-bold text-center">
+                ➕ Post a New Job
+            </h2>
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">Job Title</label>
+                    <input type="text" class="form-control" name="title" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Company Name</label>
+                    <input type="text" class="form-control" name="company" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Location</label>
+                    <input type="text" class="form-control" name="location" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Salary</label>
+                    <input type="text" class="form-control" name="salary" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Job Description</label>
+                    <textarea class="form-control" rows="5" name="description" required></textarea>
+                </div>
+
+                <button class="btn btn-primary w-100">
+                    Post Job
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

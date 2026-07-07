@@ -1,0 +1,85 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-4">
+    📌 My Applications
+</h2>
+
+<div class="card shadow border-0 rounded-4">
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead class="table-primary">
+
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% if applications %}
+
+                {% for application in applications %}
+
+                <tr>
+
+                    <td>{{ application.job_title }}</td>
+
+                    <td>{{ application.company }}</td>
+
+                    <td>
+
+                        {% if application.status == "Accepted" %}
+
+                            <span class="badge bg-success">
+                                ✅ Accepted
+                            </span>
+
+                        {% elif application.status == "Rejected" %}
+
+                            <span class="badge bg-danger">
+                                ❌ Rejected
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                ⏳ Applied
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="3" class="text-center text-muted py-4">
+                        You haven't applied for any jobs yet.
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

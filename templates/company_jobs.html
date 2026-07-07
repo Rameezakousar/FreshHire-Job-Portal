@@ -1,0 +1,97 @@
+{% extends "company_dashboard_base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+            📋 My Posted Jobs
+        </h2>
+
+        <a href="/company/post-job" class="btn btn-primary">
+            ➕ Post New Job
+        </a>
+
+    </div>
+
+    {% if jobs %}
+
+    <div class="row">
+
+        {% for job in jobs %}
+
+        <div class="col-md-6 col-lg-4 mb-4">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-body">
+
+                    <h4 class="fw-bold">
+                        {{ job.title }}
+                    </h4>
+
+                    <p class="text-muted mb-2">
+                        🏢 {{ job.company }}
+                    </p>
+
+                    <p class="mb-2">
+                        📍 <strong>Location:</strong> {{ job.location }}
+                    </p>
+
+                    <p class="mb-2">
+                        💰 <strong>Salary:</strong> {{ job.salary }}
+                    </p>
+
+                    <p class="mb-4">
+                        {{ job.description }}
+                    </p>
+
+                    <div class="d-grid gap-2">
+
+                        <a href="/company/edit-job/{{ job.id }}"
+                           class="btn btn-warning">
+                            ✏ Edit Job
+                        </a>
+
+                        <a href="/company/delete-job/{{ job.id }}"
+                           class="btn btn-danger"
+                           onclick="return confirm('Are you sure you want to delete this job?');">
+                            🗑 Delete Job
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info text-center shadow">
+
+        <h4>No jobs posted yet.</h4>
+
+        <p>Click the button below to post your first job.</p>
+
+        <a href="/company/post-job"
+           class="btn btn-primary mt-2">
+
+            ➕ Post Job
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
