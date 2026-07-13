@@ -163,19 +163,33 @@ def login():
 @app.route('/resume', methods=['GET', 'POST'])
 def resume():
 
+    if 'student_id' not in session:
+        return redirect('/login')
+
+    student = Student.query.get(session['student_id'])
+
     if request.method == 'POST':
 
         file = request.files['resume']
 
-        if file:
+        if file and file.filename != "":
 
             filename = file.filename
 
             file.save(os.path.join('static', 'resumes', filename))
 
-            return redirect("/resume")
+            student.resume = "resumes/" + filename
 
-    return render_template("resume.html")
+            db.session.commit()
+
+            flash("Resume uploaded successfully!", "success")
+
+            return redirect('/resume')
+
+    return render_template(
+        "resume.html",
+        student=student
+    )
 @app.route('/company/register', methods=['GET', 'POST'])
 def company_register():
 
@@ -311,6 +325,7 @@ def apply(job_id):
         student_name=student.full_name,
         job_title=job.title,
         company=job.company,
+        resume=student.resume,
         status="Applied"
     )
 

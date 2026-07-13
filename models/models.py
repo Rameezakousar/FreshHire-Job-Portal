@@ -57,6 +57,7 @@ class Application(db.Model):
 
     company = db.Column(db.String(100), nullable=False)
 
+    resume = db.Column(db.String(255))
     status = db.Column(db.String(50), default="Applied")
 
     def __repr__(self):

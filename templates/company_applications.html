@@ -19,6 +19,7 @@
                     <th>Job</th>
                     <th>Company</th>
                     <th>Status</th>
+                    <th>Resume</th>
                     <th>Action</th>
                 </tr>
 
@@ -62,6 +63,28 @@
 
                     </td>
 
+                    <!-- Resume Column -->
+                    <td>
+
+                        {% if app.resume %}
+
+                            <a href="{{ url_for('static', filename=app.resume) }}"
+                               target="_blank"
+                               class="btn btn-primary btn-sm">
+                                📄 View Resume
+                            </a>
+
+                        {% else %}
+
+                            <span class="text-muted">
+                                No Resume
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- Action Column -->
                     <td>
 
                         {% if app.status == "Applied" %}
@@ -94,7 +117,7 @@
 
                 <tr>
 
-                    <td colspan="5" class="text-center text-muted">
+                    <td colspan="6" class="text-center text-muted">
 
                         No applications received yet.
 
