@@ -127,14 +127,21 @@ def post_job():
 
         db.session.add(new_job)
         db.session.commit()
+        flash("🎉 Job Posted Successfully!", "success")
+
 
         return redirect("/company/post-job")
 
     return render_template("post_job.html")
+from flask import session
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
 
     if request.method == 'POST':
+
+        # Remove any old flash messages
+        session.pop('_flashes', None)
 
         email = request.form['email']
         password = request.form['password']
@@ -234,11 +241,38 @@ def company_register():
 @app.route('/company/dashboard')
 def company_dashboard():
 
+    # Check company login
     if 'company_id' not in session:
         return redirect('/company/login')
 
+    print("Company ID in session:", session.get("company_id"))
+
+    # Get logged-in company
     company = Company.query.get(session['company_id'])
 
+    print("Company object:", company)
+
+    # If company not found
+    if company is None:
+
+        session.clear()
+
+        return """
+        <h2 style="color:red;text-align:center;margin-top:100px;">
+            Company not found.<br><br>
+            Please login again.
+        </h2>
+
+        <div style="text-align:center;">
+            <a href="/company/login">
+                <button style="padding:10px 20px;font-size:18px;">
+                    Company Login
+                </button>
+            </a>
+        </div>
+        """
+
+    # Dashboard counts
     total_jobs = Job.query.filter_by(
         company=company.company_name
     ).count()
@@ -503,6 +537,19 @@ def accept_application(application_id):
 
     return redirect('/company/applications')
 # All your routes here...
+@app.route('/company/reject/<int:application_id>')
+def reject_application(application_id):
+
+    if 'company_id' not in session:
+        return redirect('/company/login')
+
+    application = Application.query.get_or_404(application_id)
+
+    application.status = "Rejected"
+
+    db.session.commit()
+
+    return redirect('/company/applications')
 
 @app.route('/profile/edit', methods=['GET', 'POST'])
 def edit_profile():
