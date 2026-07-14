@@ -583,6 +583,15 @@ def companies():
         companies=companies
     )
 
+@app.route("/check_students")
+def check_students():
+
+    students = Student.query.all()
+
+    for s in students:
+        print(s.id, s.full_name, s.email, s.password)
+
+    return "Check terminal"
 
 if __name__ == '__main__':
 
