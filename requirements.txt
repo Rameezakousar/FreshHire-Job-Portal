@@ -3,3 +3,4 @@ Flask-SQLAlchemy
 gunicorn
 Werkzeug
 Jinja2
+psycopg2-binary
