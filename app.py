@@ -13,7 +13,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.secret_key = "freshhire_secret_key"
 import os
-print("Database URI:", app.config['SQLALCHEMY_DATABASE_URI'])
+
 print("Current Folder:", os.getcwd())
 print("Instance Path:", app.instance_path)
 
